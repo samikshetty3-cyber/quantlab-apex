@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>QuantLab Apex | Synthetic risk demo</title>
+  <style>
+    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #0b1321; color: #e4edf7; }
+    body { margin: 0; }
+    main { max-width: 52rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: .3em 0; line-height: 1; }
+    p { color: #bacadd; line-height: 1.55; }
+    .ticker, a { color: #77e5cf; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; }
+    dl > div, figure { background: #101e30; border: 1px solid #294059; border-radius: .75rem; padding: 1rem; }
+    dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 650; }
+    figure { margin: 1.5rem 0; }
+    svg { display: block; width: 100%; margin: .75rem 0; }
+    figcaption { display: flex; justify-content: space-between; gap: .5rem; color: #bacadd; }
+  </style>
+</head>
+<body>
+  <main>
+    <strong class="ticker">QuantLab Apex</strong>
+    <h1>Synthetic risk demo</h1>
+    <p>Read-only analysis of QLX-ALPHA, a generated equity series. For research and education.</p>
+    <dl>
+      <div><dt>Daily observations</dt><dd>[[OBSERVATIONS]]</dd></div>
+      <div><dt>Annualized volatility</dt><dd>[[VOLATILITY]]</dd></div>
+      <div><dt>Maximum drawdown</dt><dd>[[DRAWDOWN]]</dd></div>
+    </dl>
+    <figure>
+      <strong>Normalized close</strong>
+      <svg viewBox="0 0 720 234" role="img" aria-label="Synthetic closing price normalized to its initial value, sampled every 21 observations">
+        <polyline points="[[POINTS]]" stroke="#77e5cf" stroke-width="2" fill="none"></polyline>
+      </svg>
+      <figcaption><time>[[START]]</time><time>[[END]]</time></figcaption>
+    </figure>
+    <p>Volatility uses the daily sample standard deviation of simple returns and 252 trading days. Maximum drawdown measures the largest decline from a prior peak.</p>
+    <a href="https://github.com/samikshetty3-cyber/quantlab-apex">View the source and local setup</a>
+  </main>
+</body>
+</html>

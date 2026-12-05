@@ -1,0 +1,17 @@
+{
+  "name": "quantlab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Open-source quantitative finance research terminal (FastAPI + Next.js)",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev:api": "cd backend && ../.venv/bin/uvicorn app.main:app --reload --port 8000",
+    "dev:web": "npm --prefix frontend run dev",
+    "build:web": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "cd backend && ../.venv/bin/python -m pytest -q",
+    "test:integration": ".venv/bin/python -m pytest tests/integration -q",
+    "study": ".venv/bin/python research/example_study.py",
+    "sdk:install": ".venv/bin/pip install -e sdk/python"
+  }
+}

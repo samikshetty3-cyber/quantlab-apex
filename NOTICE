@@ -1,0 +1,65 @@
+QuantLab
+Copyright 2026 QuantLab contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bundled demonstration data
+--------------------------
+The CSV files under backend/data/demo/ are synthetic, generated deterministically
+by backend/scripts/generate_demo_data.py (seed 20240617). They do not contain,
+derive from, or redistribute any vendor's market data. They are licensed under
+the same Apache-2.0 terms as this repository. They must not be presented as real
+market history.
+
+Third-party historical data
+---------------------------
+This repository does not redistribute third-party historical market or
+macroeconomic data. The long-run U.S. equity series (Robert J. Shiller) and the
+U.S. macro snapshot distributed by FRED are built locally by
+backend/scripts/fetch_shiller_data.py and backend/scripts/fetch_macro_snapshot.py
+and remain subject to their providers' terms; see docs/DATA_LICENSES.md. Historical derived outputs and prior screenshots are withheld from the public candidate.
+
+Third-party software
+--------------------
+QuantLab depends on the following open-source projects. Their licenses apply to
+their respective code; this project does not relicense them. Version constraints
+are declared in backend/requirements.txt and frontend/package.json.
+
+Python
+- NumPy — BSD-3-Clause — https://numpy.org
+- pandas — BSD-3-Clause — https://pandas.pydata.org
+- SciPy — BSD-3-Clause — https://scipy.org
+- statsmodels — BSD-3-Clause — https://www.statsmodels.org
+- scikit-learn — BSD-3-Clause — https://scikit-learn.org
+- arch — NCSA — https://arch.readthedocs.io
+- FastAPI — MIT — https://fastapi.tiangolo.com
+- Pydantic — MIT — https://docs.pydantic.dev
+- Uvicorn — BSD-3-Clause — https://www.uvicorn.org
+- python-multipart — Apache-2.0 — https://github.com/Kludex/python-multipart
+- pytest — MIT — https://pytest.org (development)
+- HTTPX — BSD-3-Clause — https://www.python-httpx.org (development/testing)
+
+JavaScript / TypeScript
+- Next.js — MIT — https://nextjs.org
+- React / React DOM — MIT — https://react.dev
+- Tailwind CSS — MIT — https://tailwindcss.com
+- Plotly.js — MIT — https://plotly.com/javascript/
+- Radix UI primitives — MIT — https://www.radix-ui.com
+- lucide-react (Lucide icons) — ISC — https://lucide.dev
+- clsx — MIT — https://github.com/lukeed/clsx
+- tailwind-merge — MIT — https://github.com/dcastil/tailwind-merge
+- class-variance-authority — Apache-2.0 — https://cva.style
+- shadcn/ui — MIT — component patterns adapted; https://ui.shadcn.com
+
+Academic references are listed in docs/METHODOLOGY.md and the in-app
+/methodology page. No affiliation with, or endorsement by, any data vendor,
+exchange, or financial institution is claimed.
+
+Trademarks
+----------
+All product names, logos, and brands are property of their respective owners.
+Use of these names is for identification and attribution only and does not imply
+endorsement. QuantLab does not reproduce any proprietary institutional terminal
+branding.
+
+Development: AI-assisted using Freebuff/Codebuff and ChatGPT.

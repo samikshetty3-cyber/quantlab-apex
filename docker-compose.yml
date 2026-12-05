@@ -1,0 +1,39 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      QUANTLAB_CORS_ORIGINS: http://localhost:3000
+      QUANTLAB_RATE_LIMIT_PER_MINUTE: "240"
+      QUANTLAB_MAX_REQUEST_MB: "10"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - quantlab-var:/app/backend/var
+      - quantlab-uploads:/app/backend/data/uploads
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - api
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  quantlab-var:
+  quantlab-uploads:

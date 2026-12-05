@@ -1,0 +1,65 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Runtime data (uploads, SQLite, generated experiment output)
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/var/
+*.db
+*.sqlite3
+*.db-journal
+
+# Real third-party datasets are deliberately NOT redistributed: neither the
+# Shiller long-run series nor the FRED macro snapshot carries a confirmed
+# redistribution grant (see docs/DATA_LICENSES.md). They are fetched locally:
+#   backend/scripts/fetch_shiller_data.py    -> backend/data/real/
+#   backend/scripts/fetch_macro_snapshot.py  -> backend/data/macro/
+# Applications degrade gracefully and say how to build the snapshot.
+backend/data/real/
+backend/data/macro/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Generated research artifacts (keep aggregate study outputs tracked on purpose)
+research/outputs/*.tmp
+# Row-level export of the third-party long-run series: regenerated locally by
+# research/long_run_volatility.py, not redistributed (see docs/DATA_LICENSES.md).
+research/outputs/long_run/rolling_volatility.csv
+
+# Local backups
+backups/

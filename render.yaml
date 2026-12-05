@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: quantlab-apex-demo
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install fastapi uvicorn
+    startCommand: uvicorn demo_app:app --host 0.0.0.0 --port $PORT --limit-concurrency 16 --timeout-keep-alive 5
+    healthCheckPath: /health
+    autoDeployTrigger: off
