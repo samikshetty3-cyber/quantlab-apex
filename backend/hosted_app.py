@@ -9,7 +9,6 @@ import math
 import os
 import re
 import time
-from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.routing import APIRoute
 from fastapi.responses import JSONResponse
@@ -38,8 +37,8 @@ for router in (system.router, market.router, backtest.router, analytics.router, 
 @app.get("/api/v1/market/long-run")
 @app.get("/api/v1/macro/status")
 @app.get("/api/v1/macro/dashboard")
-@app.get("/api/v1/macro/series")
-def unavailable():
+@app.get("/api/v1/macro/series/{series_id}")
+def unavailable(series_id: str = ""):
     return JSONResponse({"detail":"Historical datasets are not redistributed in the hosted synthetic demo."},503)
 
 @app.get("/health")
@@ -104,7 +103,7 @@ async def guard(request: Request, call_next):
             body=json.loads(raw)
             if not isinstance(body,dict) or not valid(body): return reject("Invalid or oversized parameters")
         except (ValueError,TypeError,RecursionError,OverflowError): return reject("Invalid JSON",400)
-        if body.get("simulations",0)>2000 or body.get("horizon_days",0)>504 or body.get("frontier_points",0)>40:
+        if any(k in body and (not isinstance(body[k], (int,float)) or isinstance(body[k],bool) or body[k]>cap) for k,cap in {"simulations":2000,"horizon_days":504,"frontier_points":40}.items()):
             return reject("Hosted limits: 2,000 simulations, 504 days, 40 frontier points")
         if any(isinstance(body.get(k),list) and len(body[k])>4 for k in ("fast_grid","slow_grid","lookback_grid","ma_grid")):
             return reject("Hosted grid limit: four values per axis")
